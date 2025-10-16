@@ -9,12 +9,9 @@ class BookController extends Controller
 {
     public function index()
     {
-        $books = [
-            ['title' => 'Laskar Pelangi', 'author' => 'Andrea Hirata'],
-            ['title' => 'Negeri 5 Menara', 'author' => 'Ahmad Fuadi'],
-            ['title' => 'Bumi Manusia', 'author' => 'Pramoedya Ananta Toer'],
-        ];
+        $books = Book::with(['author', 'genre'])->get(); 
 
-        return view('books', compact('books'));
+        return view('books', ['books' => $books]);
+
     }
 }
