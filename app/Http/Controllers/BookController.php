@@ -11,7 +11,11 @@ class BookController extends Controller
     {
         $books = Book::with(['author', 'genre'])->get(); 
 
-        return view('books', ['books' => $books]);
+        return  response() -> json([
+            "succes" => true,
+            "massage" => "Get All Resouce",
+            "data" => $books
+        ], 200);
 
     }
 }
